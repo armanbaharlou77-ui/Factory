@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+:root {
+  /* Surface */
+  --bg: #f0f4ff;
+  --surface: #ffffff;
+  --surface-2: #f5f8ff;
+  --surface-3: #eef2fc;
+
+  /* Border */
+  --border: #dde4f5;
+  --border-strong: #b8c5e8;
+
+  /* Text */
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-muted: #64748b;
+  --ink-faint: #94a3b8;
+
+  /* Brand — Blue */
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-deeper: #1e3a8a;
+  --blue-soft: #dbeafe;
+  --blue-mid: #bfdbfe;
+  --blue-ink: #1e40af;
+
+  /* Danger — Red */
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --red-soft: #fee2e2;
+  --red-ink: #991b1b;
+
+  /* Success — Green */
+  --green: #16a34a;
+  --green-soft: #dcfce7;
+  --green-ink: #166534;
+
+  /* Warning — Amber */
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --amber-ink: #92400e;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md:
+    0 4px 6px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.05);
+  --shadow-lg:
+    0 10px 15px rgba(15, 23, 42, 0.08), 0 4px 6px rgba(15, 23, 42, 0.04);
+
+  /* Legacy aliases — kept for backward compat with any remaining references */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --paper: var(--surface-2);
+  --paper-raised: var(--surface);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --accent: var(--blue);
+  --accent-ink: var(--blue-ink);
+  --accent-soft: var(--blue-soft);
+  --rust: var(--red);
+  --rust-soft: var(--red-soft);
+  --ok: var(--green);
+  --ok-soft: var(--green-soft);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ─── Base Reset ────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  direction: rtl;
+  font-family: IRANSansXFaNum, IRANSansX, sans-serif !important;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: IRANSansXFaNum, IRANSansX, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blue);
+}
+
+/* ─── Typography Utilities ──────────────────────────────────────────────── */
+.font-tag {
+  font-family: var(--font-geist-mono), monospace !important;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ─── Price Hang-Tag  ───────────────────────────────────────────────────── */
+.hang-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem 0.25rem 0.5rem;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.35);
+  letter-spacing: 0.01em;
+}
+.hang-tag::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow: var(--shadow-sm);
+}
+.hang-tag.is-discount {
+  background: var(--red);
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.35);
+}
+.hang-tag.is-discount::after {
+  border-color: var(--red);
+}
+
+/* ─── Stamp / SKU Tag ───────────────────────────────────────────────────── */
+.stamp-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 1.6rem;
+  padding: 0 0.55rem;
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+  border-radius: 3px;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fadeIn 0.2s ease both;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-down {
+  animation: slideDown 0.25s ease both;
+}
+
+/* ─── Focus Ring ────────────────────────────────────────────────────────── */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ─── Glass Card ────────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ─── Font Face ─────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "IRANSansXFaNum";
+  src: url("../../public/fonts/Farsinumerals/Webfonts/IRANSansXFaNum-Medium.woff2")
+    format("woff2");
+  font-display: swap;
+}
