@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "سامانه مدیریت تولید و فروش",
-  description: "پروژه پایان نامه برای مدیریت داینامیک کارخانه، انبار و فروش",
+  description: "پروژه پایان نامه برای مدیریت کارخانه، انبار و فروش",
 };
 
 export default function RootLayout({ children }) {

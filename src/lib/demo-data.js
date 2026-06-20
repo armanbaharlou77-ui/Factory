@@ -1,6 +1,6 @@
 export const demoKpis = [
   { label: "دسته محصول", value: "۳" },
-  { label: "ویژگی داینامیک", value: "۹" },
+  { label: "ویژگی", value: "۹" },
   { label: "ماژول اصلی", value: "۴" },
 ];
 

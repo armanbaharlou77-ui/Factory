@@ -6,8 +6,7 @@ const modules = [
     code: "CAT",
     href: "/admin/categories",
     title: "دسته‌ها و ویژگی‌ها",
-    description:
-      "تعریف دسته‌های محصول مثل کفش، پیرهن، موتور و فیلدهای داینامیک هرکدام.",
+    description: "تعریف دسته‌های محصول مثل کفش، پیرهن، موتور و فیلدهای هرکدام.",
     icon: (
       <svg
         className="h-6 w-6"
@@ -30,7 +29,7 @@ const modules = [
     href: "/admin/products",
     title: "محصولات",
     description:
-      "ثبت محصول با فرم داینامیک بر اساس دسته انتخاب‌شده، همراه با عکس و قیمت.",
+      "ثبت محصول با فرم بر اساس دسته انتخاب‌شده، همراه با عکس و قیمت.",
     icon: (
       <svg
         className="h-6 w-6"
@@ -231,14 +230,14 @@ export default function AdminPage() {
       </div>
 
       {/* ── Quick tips ── */}
-      <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5">
+      {/* <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5">
         <h3 className="mb-3 text-sm font-bold text-[var(--ink)]">
           ترتیب پیشنهادی برای شروع
         </h3>
         <ol className="flex flex-col gap-2">
           {[
             "ابتدا دسته‌های محصول و ویژگی‌های آن‌ها را تعریف کن",
-            "سپس محصولات را با فرم داینامیک ثبت کن",
+            "سپس محصولات را با فرم ثبت کن",
             "batch تولید را برای افزایش موجودی وارد کن",
             "سفارش‌های فروش را در بخش فروش ثبت کن",
           ].map((step, idx) => (
@@ -253,7 +252,7 @@ export default function AdminPage() {
             </li>
           ))}
         </ol>
-      </div>
+      </div> */}
     </AdminShell>
   );
 }

@@ -151,7 +151,7 @@ export function ProductManager() {
       {/* ── Form panel ── */}
       <Panel
         title="ثبت محصول جدید"
-        description="بعد از انتخاب دسته، فیلدهای داینامیک همان دسته نمایش داده می‌شود."
+        description="بعد از انتخاب دسته، فیلدهای همان دسته نمایش داده می‌شود."
       >
         <form onSubmit={createProduct} className="flex flex-col gap-5">
           {status ? <Notice type="info">{status}</Notice> : null}

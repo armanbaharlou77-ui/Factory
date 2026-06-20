@@ -144,10 +144,10 @@ export function AdminShell({ title, description, eyebrow, children }) {
               </svg>
             </div>
             <div>
-              <p className="text-xs font-medium text-[var(--ink-muted)] leading-none">
+              <p className="text-base font-medium text-[var(--ink-muted)] leading-none">
                 پنل مدیریت
               </p>
-              <p className="text-sm font-bold text-[var(--ink)] leading-tight">
+              <p className="text-xl font-bold text-[var(--ink)] leading-tight">
                 سامانه کارخانه
               </p>
             </div>
@@ -157,7 +157,7 @@ export function AdminShell({ title, description, eyebrow, children }) {
           <div className="flex items-center gap-2">
             <Link
               href="/shop"
-              className="hidden items-center gap-1.5 rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--ink-2)] shadow-[var(--shadow-sm)] transition hover:border-[var(--blue)] hover:text-[var(--blue-ink)] sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-base font-medium text-[var(--ink-2)] shadow-[var(--shadow-sm)] transition hover:border-[var(--blue)] hover:text-[var(--blue-ink)] sm:inline-flex"
             >
               <svg
                 className="h-3.5 w-3.5"

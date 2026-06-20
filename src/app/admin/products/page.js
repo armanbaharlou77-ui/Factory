@@ -5,7 +5,7 @@ export default function ProductsPage() {
   return (
     <AdminShell
       title="مدیریت محصولات"
-      description="محصولات از دسته‌ها و ویژگی‌های داینامیک ساخته می‌شوند."
+      description="محصولات از دسته‌ها و ویژگی‌های ساخته می‌شوند."
     >
       <ProductManager />
     </AdminShell>

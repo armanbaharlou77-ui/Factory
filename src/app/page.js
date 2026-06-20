@@ -23,20 +23,20 @@ export default function Home() {
                 />
               </svg>
             </div>
-            <span className="text-sm font-bold text-[var(--ink)]">
+            <span className="text-xl font-bold text-[var(--ink)]">
               سامانه کارخانه
             </span>
           </div>
           <div className="flex items-center gap-2">
             <Link
               href="/admin"
-              className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-2)] shadow-[var(--shadow-sm)] transition hover:border-[var(--blue)] hover:text-[var(--blue-ink)]"
+              className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-base font-semibold text-[var(--ink-2)] shadow-[var(--shadow-sm)] transition hover:border-[var(--blue)] hover:text-[var(--blue-ink)]"
             >
               پنل مدیریت
             </Link>
             <Link
               href="/shop"
-              className="flex items-center gap-1.5 rounded-lg bg-[var(--blue)] px-3 py-1.5 text-xs font-semibold text-white shadow-[var(--shadow-sm)] transition hover:bg-[var(--blue-dark)]"
+              className="flex items-center gap-1.5 rounded-lg bg-[var(--blue)] px-3 py-1.5 text-base font-semibold text-white shadow-[var(--shadow-sm)] transition hover:bg-[var(--blue-dark)]"
             >
               فروشگاه
             </Link>
@@ -132,96 +132,9 @@ export default function Home() {
       </section>
 
       {/* ── Content ── */}
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 lg:grid-cols-[1.3fr_0.7fr] lg:px-8">
-        {/* Dynamic product model */}
-        <div className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-[var(--shadow)]">
-          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-[var(--ink)]">
-                مدل داینامیک محصول
-              </h2>
-              <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
-                هر دسته محصول ویژگی‌های مخصوص خودش را از دیتابیس می‌گیرد.
-              </p>
-            </div>
-            <Link
-              href="/api/categories"
-              target="_blank"
-              className="flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 text-xs font-semibold text-[var(--ink-2)] shadow-[var(--shadow-sm)] transition hover:border-[var(--blue)] hover:text-[var(--blue-ink)]"
-            >
-              <svg
-                className="h-3.5 w-3.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-              تست API
-            </Link>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {demoCategories.map((category) => (
-              <article
-                key={category.name}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 transition hover:border-[var(--blue)] hover:bg-[var(--blue-soft)]"
-              >
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <h3 className="font-bold text-[var(--ink)]">
-                    {category.name}
-                  </h3>
-                  <span className="rounded-lg border border-[var(--border)] bg-white px-2 py-0.5 text-xs text-[var(--ink-muted)]">
-                    {category.products} محصول
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {category.attributes.map((attr) => (
-                    <span
-                      key={attr}
-                      className="rounded-lg border border-[var(--border)] bg-white px-2.5 py-0.5 text-xs text-[var(--ink-2)] shadow-[var(--shadow-sm)]"
-                    >
-                      {attr}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        {/* Implementation steps */}
-        <aside className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-[var(--shadow)]">
-          <h2 className="mb-4 text-lg font-bold text-[var(--ink)]">
-            مسیر پیاده‌سازی
-          </h2>
-          <ol className="flex flex-col gap-3">
-            {implementationSteps.map((step, idx) => (
-              <li key={step.title} className="flex items-start gap-3">
-                <span className=" mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--blue-soft)] text-xs font-bold text-[var(--blue-ink)]">
-                  {idx + 1}
-                </span>
-                <div>
-                  <p className="font-semibold text-[var(--ink)] text-sm">
-                    {step.title}
-                  </p>
-                  <p className="mt-0.5 text-xs leading-5 text-[var(--ink-muted)]">
-                    {step.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </aside>
-      </div>
 
       {/* ── Backend info ── */}
-      <div className="mx-auto max-w-7xl px-5 pb-10 lg:px-8">
+      {/* <div className="mx-auto max-w-7xl px-5 pb-10 lg:px-8">
         <div className="rounded-2xl border border-[var(--border)] bg-white p-6 shadow-[var(--shadow)]">
           <h2 className="mb-4 text-lg font-bold text-[var(--ink)]">
             ساختار بک‌اند آماده شده
@@ -251,7 +164,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </div>
+      </div> */}
     </main>
   );
 }
