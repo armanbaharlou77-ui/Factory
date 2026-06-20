@@ -128,10 +128,7 @@ const colorMap = {
 
 export default function AdminPage() {
   return (
-    <AdminShell
-      title="داشبورد مدیریت"
-      description="نقطه شروع پنل مدیریت. هر بخش به APIهای بک‌اند وصل شده و آماده استفاده است."
-    >
+    <AdminShell title="داشبورد مدیریت">
       {/* ── Welcome banner ── */}
       <div className="mb-6 flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow)]">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--blue)] shadow-[var(--shadow-sm)]">
